@@ -1,30 +1,43 @@
-// One switch per site. A switch flips two things: the stored flag the content
-// script reads, and the site's declarativeNetRequest ruleset.
+// One switch per site, and a pause that ends by itself. Every change is saved
+// to storage, which the content scripts watch, and applied to the rulesets.
 
 (async () => {
   const $ = (id) => document.getElementById(id);
   const ids = Object.keys(SVB_SITES);
-  const { enabled } = await chrome.storage.local.get({ enabled: {} });
+  const stored = await chrome.storage.local.get({ enabled: {}, pausedUntil: 0 });
+  const enabled = stored.enabled;
+  let pausedUntil = stored.pausedUntil;
   const isOn = (id) => enabled[id] !== false;
+  const paused = () => Date.now() < pausedUntil;
 
-  function syncRulesets() {
-    return chrome.declarativeNetRequest.updateEnabledRulesets({
-      enableRulesetIds: ids.filter(isOn).map((id) => `${id}_rules`),
-      disableRulesetIds: ids.filter((id) => !isOn(id)).map((id) => `${id}_rules`),
-    });
-  }
-
-  function showStatus() {
+  function render() {
     const on = ids.filter(isOn).length;
-    $('status').textContent =
-      on === 0 ? 'Not blocking anything' : `Blocking on ${on} of ${ids.length} sites`;
+    if (paused()) {
+      const until = new Date(pausedUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      $('status').textContent = `Paused until ${until}`;
+      $('pause').textContent = 'Resume now';
+    } else {
+      $('status').textContent =
+        on === 0 ? 'Not blocking anything' : `Blocking on ${on} of ${ids.length} sites`;
+      $('pause').textContent = `Pause for ${SVB_PAUSE_MINUTES} minutes`;
+    }
+    $('pause').hidden = on === 0 && !paused();
   }
 
   async function setSite(id, on) {
     enabled[id] = on;
-    showStatus();
+    render();
     await chrome.storage.local.set({ enabled });
-    await syncRulesets();
+    await svbSyncRulesets();
+  }
+
+  async function togglePause() {
+    pausedUntil = paused() ? 0 : Date.now() + SVB_PAUSE_MINUTES * 60 * 1000;
+    render();
+    await chrome.storage.local.set({ pausedUntil });
+    if (pausedUntil) chrome.alarms.create(SVB_RESUME_ALARM, { when: pausedUntil + 500 });
+    else chrome.alarms.clear(SVB_RESUME_ALARM);
+    await svbSyncRulesets();
   }
 
   const el = (tag, className, text) => {
@@ -62,6 +75,9 @@
     $('sites').append(li);
   }
 
-  showStatus();
-  syncRulesets(); // make sure the rulesets match what is stored
+  $('pause').addEventListener('click', togglePause);
+  render();
+  svbSyncRulesets();
+  // The pause can run out while the popup is open.
+  if (paused()) setTimeout(render, pausedUntil - Date.now() + 100);
 })();

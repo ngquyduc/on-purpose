@@ -47,7 +47,10 @@ ${container}[${MERGED}]{display:none!important}`
   const hideVeil = () => veil.remove();
   showVeil();
 
-  let enabled = true;
+  let enabled = true; // this site is switched on and no pause is running
+  let siteOn = true;
+  let pausedUntil = 0;
+  let resumeTimer = 0;
   let ready = false; // settings read
   let leaving = false; // a redirect has been started
   let returning = false; // going back to the page you came from after a refusal
@@ -207,25 +210,34 @@ ${container}[${MERGED}]{display:none!important}`
 
   applyStyle();
 
+  // Applies the stored settings, and comes back when a pause runs out.
+  function useSettings() {
+    enabled = siteOn && Date.now() >= pausedUntil;
+    clearTimeout(resumeTimer);
+    if (Date.now() < pausedUntil) resumeTimer = setTimeout(useSettings, pausedUntil - Date.now() + 50);
+    decidedUrl = null; // look at the current page again under the new settings
+    applyStyle();
+    recheckCovers();
+    checkUrl();
+  }
+
   chrome.storage.local
-    .get({ enabled: {} })
+    .get({ enabled: {}, pausedUntil: 0 })
     .then((stored) => {
-      enabled = stored.enabled[siteId] !== false;
+      siteOn = stored.enabled[siteId] !== false;
+      pausedUntil = stored.pausedUntil;
       ready = true;
-      applyStyle();
-      checkUrl();
+      useSettings();
     })
     .finally(() => {
       if (!leaving && !returning) hideVeil();
     });
 
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local' || !changes.enabled) return;
-    enabled = (changes.enabled.newValue || {})[siteId] !== false;
-    decidedUrl = null; // look at the current page again under the new setting
-    applyStyle();
-    recheckCovers();
-    checkUrl();
+    if (area !== 'local' || !(changes.enabled || changes.pausedUntil)) return;
+    if (changes.enabled) siteOn = (changes.enabled.newValue || {})[siteId] !== false;
+    if (changes.pausedUntil) pausedUntil = changes.pausedUntil.newValue || 0;
+    useSettings();
   });
 
   // Sites like Instagram reuse the same element for different posts while you

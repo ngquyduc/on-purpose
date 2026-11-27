@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Shortstop",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "Hides short-form video feeds on TikTok, YouTube, Instagram and Facebook. A short video only opens when it was sent to you.",
   "permissions": [
     "storage",
+    "alarms",
     "declarativeNetRequestWithHostAccess"
   ],
   "host_permissions": [
@@ -78,5 +79,8 @@
         "*://*.facebook.com/*"
       ]
     }
-  ]
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
 }

@@ -86,6 +86,7 @@ function check(name, got, want) {
   await serve(/tiktok\.com\/messages$/, LINKS([['video', '/@a/video/111'], ['feed', '/foryou']]));
   await serve(/tiktok\.com\/business-suite\/messages/, LINKS([['video', '/@a/video/222']]));
   await serve(/tiktok\.com\/(live|upload|tiktokstudio|setting|inbox|@[^/]+\/(photo\/|live))/, html('page'));
+  await serve(/tiktok\.com\/foryou/, html('feed'));
   await serve(/tiktok\.com\/search/, LINKS([['video', '/@a/video/333']]));
   await serve(/tiktok\.com\/@someone$/, LINKS([['video', '/@someone/video/444']]));
   await serve(/tiktok\.com\/@[^/]+\/video\//, html('video'));
@@ -205,7 +206,7 @@ function check(name, got, want) {
   await popup.setViewportSize({ width: 300, height: 420 });
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
   await sleep(400);
-  check('four sites, each with one switch and nothing else', `${await popup.locator('.sites li').count()} rows, ${await popup.locator('.sites input').count()} switches, ${await popup.locator('button').count()} buttons`, '4 rows, 4 switches, 0 buttons');
+  check('four sites, each with one switch and nothing else', `${await popup.locator('.sites li').count()} rows, ${await popup.locator('.sites input').count()} switches, ${await popup.locator('button').count()} button`, '4 rows, 4 switches, 1 button');
   check('status line', await popup.textContent('#status'), 'Blocking on 4 of 4 sites');
   await popup.locator('.sites li', { hasText: 'Instagram' }).locator('input').click();
   await sleep(500);
@@ -223,6 +224,37 @@ function check(name, got, want) {
   await page.bringToFront();
   await open(`${I}/reels/`);
   check('switching Instagram back on blocks the Reels feed again', where(), 'ext:/blocked.html');
+
+  console.log('\nPause');
+  await popup.bringToFront();
+  check('the button offers a pause', await popup.textContent('#pause'), 'Pause for 15 minutes');
+  await popup.click('#pause');
+  await sleep(500);
+  check('pausing shows when it ends', /^Paused until \d{1,2}:\d{2}/.test(await popup.textContent('#status')), true);
+  check('…and the button becomes Resume', await popup.textContent('#pause'), 'Resume now');
+  await page.bringToFront();
+  await open(`${I}/reels/`);
+  check('while paused, the Reels feed opens', where(), `${I}/reels/`);
+  await open(`${T}/foryou`);
+  check('…and so does TikTok For You', where(), `${T}/foryou`);
+  await open(`${I}/`);
+  check('…and feed videos show', await lines(), 'P1 V1 V2 V3 P2 V4 P3');
+  await popup.bringToFront();
+  await popup.click('#pause');
+  await sleep(500);
+  check('Resume now ends the pause', await popup.textContent('#status'), 'Blocking on 4 of 4 sites');
+  await page.bringToFront();
+  await sleep(600);
+  check('the open feed collapses its videos again without a reload', await lines(), 'P1 [3 video posts hidden] P2 [Video post hidden] P3');
+  await open(`${I}/reels/`);
+  check('…and the Reels feed is blocked again', where(), 'ext:/blocked.html');
+  // A pause that runs out by itself: a short one, set directly.
+  await open(`${I}/`);
+  await popup.evaluate(() => chrome.storage.local.set({ pausedUntil: Date.now() + 2500 }));
+  await sleep(700);
+  check('a running pause shows feed videos', await lines(), 'P1 V1 V2 V3 P2 V4 P3');
+  await sleep(2800);
+  check('when it runs out, the open page is blocked again by itself', await lines(), 'P1 [3 video posts hidden] P2 [Video post hidden] P3');
 
   console.log(`\n${passed} passed, ${failed} failed`);
   await ctx.close();
