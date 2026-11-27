@@ -62,10 +62,11 @@ In `store/`:
 
 - `screenshot-1-popup.png`
 - `screenshot-2-blocked.png`
+- `screenshot-3-message.png` (YouTube search with Shorts hidden and the
+  message shown when one is refused)
 
-Worth adding by hand before submitting: one of a real feed with video posts
-collapsed, and one of the message shown when a video is refused. Real pages
-sell the extension better than these two do.
+Worth adding by hand: a signed-in feed with video posts collapsed. It was
+left out here because it would show a personal feed.
 
 ## Privacy practices tab
 
@@ -112,8 +113,7 @@ three statements:
 
 ### Privacy policy URL
 
-Needs a public address. The text is in `PRIVACY.md`; publish it somewhere
-public (a public GitHub repository or gist works) and paste that link.
+https://github.com/ngquyduc/on-purpose/blob/master/PRIVACY.md
 
 ## Distribution tab
 
