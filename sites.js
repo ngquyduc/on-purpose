@@ -36,6 +36,9 @@ const SVB_SITES = {
       // "You may like" beside a video you were sent
       '[data-e2e="video-detail-related-video"]',
       '[class*="DivRelatedTabContainer"]',
+      // Next and previous arrows in the video viewer
+      'button[aria-label="Go to next video"]',
+      'button[aria-label="Go to previous video"]',
     ],
     // Only the feeds are blocked. Profiles, search, account pages and messages
     // stay open (TikTok sends some accounts' messages to /business-suite/…).
