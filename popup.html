@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shortstop</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect class="glyph-line" x="8" y="4" width="8" height="16" rx="2" />
+        <path class="glyph-gap" d="M5 19.5 19 4.5" />
+        <path class="glyph-line" d="M5 19.5 19 4.5" />
+      </svg>
+      <div>
+        <h1>Shortstop</h1>
+        <p id="status" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <p class="note">A short video only opens from your messages or a link someone sent you.</p>
+
+    <ul id="sites" class="sites"></ul>
+    <p class="note">Reload a tab if short videos are still showing.</p>
+
+    <script src="sites.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
