@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Shortstop",
+  "name": "On Purpose: short video blocker",
+  "short_name": "On Purpose",
   "version": "1.1.0",
-  "description": "Hides short-form video feeds on TikTok, YouTube, Instagram and Facebook. A short video only opens when it was sent to you.",
+  "description": "Hides short-video feeds on TikTok, YouTube, Instagram and Facebook. A short video only opens when you meant to open it.",
   "permissions": [
     "storage",
     "alarms",
@@ -21,7 +22,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "Shortstop",
+    "default_title": "On Purpose",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
