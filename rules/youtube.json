@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "url": "https://www.youtube.com/" }
+    },
+    "condition": {
+      "regexFilter": "^https?://(?:[a-z0-9-]+\\.)?youtube\\.com/shorts/?(?:[?#].*)?$",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]
