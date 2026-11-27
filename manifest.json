@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Shortstop",
+  "version": "1.0.4",
+  "description": "Hides short-form video feeds on TikTok, YouTube, Instagram and Facebook. A short video only opens when it was sent to you.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "*://*.tiktok.com/*",
+    "*://*.youtube.com/*",
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Shortstop",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.tiktok.com/*",
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.facebook.com/*"
+      ],
+      "js": [
+        "sites.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tiktok_rules",
+        "enabled": true,
+        "path": "rules/tiktok.json"
+      },
+      {
+        "id": "youtube_rules",
+        "enabled": true,
+        "path": "rules/youtube.json"
+      },
+      {
+        "id": "instagram_rules",
+        "enabled": true,
+        "path": "rules/instagram.json"
+      },
+      {
+        "id": "facebook_rules",
+        "enabled": true,
+        "path": "rules/facebook.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "*://*.tiktok.com/*",
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.facebook.com/*"
+      ]
+    }
+  ]
+}
