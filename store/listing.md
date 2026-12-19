@@ -7,27 +7,34 @@ field there.
 
 ### Name
 
-Taken from the manifest: `On Purpose: short video blocker`
+Taken from the manifest: `On Purpose: Block Shorts & Reels, Keep Your DMs`
+
+People search the store for "block shorts", "reels blocker" and the like,
+and on Google for "block reels but keep messages", where no other extension
+shows up. The name, summary and first lines carry those words. Keep the
+store's limits in mind: name 75 characters, summary 132.
 
 ### Summary
 
 Taken from the manifest description:
 
-> Hides short-video feeds on TikTok, YouTube, Instagram and Facebook. A short video only opens when you meant to open it.
+> Block YouTube Shorts, Instagram and Facebook Reels and the TikTok feed. A video a friend sends you in messages still opens.
 
 ### Description
 
 ```
-On Purpose keeps short-form video out of your way without cutting you off from the people who send it to you.
+Block YouTube Shorts, Instagram Reels, Facebook Reels and the TikTok For You feed without losing your messages. A reel or Short a friend sends you still opens.
 
-THE RULE
-Feeds of short videos are hidden and blocked. A single short video opens only when you got to it on purpose: from a site's messages, or from a link someone sent you. Moving on to the next video is blocked, so one video stays one video.
+Most Shorts and Reels blockers are all or nothing: the endless feed stays, or the video a friend sent you breaks too. On Purpose blocks the feed and keeps the conversation.
 
-WHAT IT DOES ON EACH SITE
+HOW IT WORKS
+Short-video feeds are hidden and blocked. A single short video opens only when you got to it on purpose: from a site's messages (DMs), or from a link someone sent you. Moving on to the next video is blocked, so one video stays one video.
+
+WHAT IT BLOCKS ON EACH SITE
+• YouTube Shorts: hides Shorts shelves, tiles and the Shorts tab, and blocks the Shorts feed. A Short opened from a link plays in the normal player, where there is nothing to swipe to.
+• Instagram Reels: blocks the Reels feed and tab, and collapses video posts in your home feed to a single line. Photos and DMs are untouched, and a reel sent in a conversation opens normally.
+• Facebook Reels: hides the Reels shelf and reels in your news feed, and blocks the Reels feed. A reel opened from your messages or a link plays.
 • TikTok: blocks the home feed, For You, Explore, Following and Friends. Messages, search, profiles, LIVE and your account pages keep working.
-• YouTube: hides Shorts shelves and tiles and blocks the Shorts feed. A Short opened from a link plays in the normal player, where there is nothing to swipe to.
-• Instagram: blocks the Reels feed and collapses video posts in your home feed to a single line. Photos and messages are untouched, and a reel sent in a conversation opens normally.
-• Facebook: hides the Reels shelf and reels in your news feed, and blocks the Reels feed. A reel opened from messages or a link plays.
 
 WHEN SOMETHING IS BLOCKED
 You stay on the page you were on and a short message tells you why. Only a blocked page you opened directly shows a full "blocked" screen.

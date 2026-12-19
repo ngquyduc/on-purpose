@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "On Purpose: short video blocker",
+  "name": "On Purpose: Block Shorts & Reels, Keep Your DMs",
   "short_name": "On Purpose",
-  "version": "1.1.0",
-  "description": "Hides short-video feeds on TikTok, YouTube, Instagram and Facebook. A short video only opens when you meant to open it.",
+  "version": "1.1.1",
+  "description": "Block YouTube Shorts, Instagram and Facebook Reels and the TikTok feed. A video a friend sends you in messages still opens.",
   "permissions": [
     "storage",
     "alarms",
