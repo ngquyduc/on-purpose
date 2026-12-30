@@ -1,0 +1,53 @@
+{
+  "htmlLang": { "message": "vi" },
+  "extName": { "message": "On Purpose: Chặn Reels, Shorts, TikTok, vẫn xem được video bạn gửi" },
+  "extDescription": {
+    "message": "Chặn YouTube Shorts, Reels trên Instagram, Facebook và bảng tin TikTok. Video bạn bè gửi trong tin nhắn vẫn mở được."
+  },
+  "actionTitle": { "message": "On Purpose" },
+
+  "rule": { "message": "Video ngắn chỉ mở được từ tin nhắn hoặc từ đường link người khác gửi cho bạn." },
+  "reloadHint": { "message": "Nếu video ngắn vẫn còn hiện, hãy tải lại tab." },
+  "statusPaused": {
+    "message": "Tạm dừng đến $TIME$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "statusNothing": { "message": "Đang không chặn trang nào" },
+  "statusBlocking": {
+    "message": "Đang chặn $ON$/$TOTAL$ trang",
+    "placeholders": { "on": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "pause": {
+    "message": "Tạm dừng $MINUTES$ phút",
+    "placeholders": { "minutes": { "content": "$1" } }
+  },
+  "resume": { "message": "Bật lại ngay" },
+  "rate": { "message": "Đánh giá On Purpose trên Chrome Web Store" },
+  "dismiss": { "message": "Ẩn đi" },
+
+  "detailTiktok": { "message": "For You và các bảng tin khác" },
+  "detailYoutube": { "message": "Shorts" },
+  "detailInstagram": { "message": "Reels và video trên bảng tin" },
+  "detailFacebook": { "message": "Reels" },
+
+  "videoPostHidden": { "message": "Đã ẩn một bài video" },
+  "videoPostsHidden": {
+    "message": "Đã ẩn $COUNT$ bài video",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "toastNext": { "message": "Không chuyển sang video tiếp theo được." },
+  "toastFeed": { "message": "Video ngắn chỉ mở được từ tin nhắn hoặc đường link." },
+  "toastPage": { "message": "Trang đó là bảng tin video ngắn nên đã bị chặn." },
+
+  "blockedTabTitle": { "message": "Đã chặn – On Purpose" },
+  "blockedTitle": { "message": "Trang này đã bị chặn" },
+  "blockedWhy": { "message": "Đây là bảng tin video ngắn, và bạn đã nhờ On Purpose chặn loại trang này." },
+  "blockedNextTitle": { "message": "Đó là video tiếp theo" },
+  "blockedNextWhy": {
+    "message": "Video ngắn chỉ mở được từ tin nhắn hoặc từ đường link người khác gửi cho bạn. Chuyển sang video kế tiếp thì bị chặn."
+  },
+  "blockedFeedTitle": { "message": "Video này đến từ bảng tin" },
+  "goBack": { "message": "Quay lại" },
+  "allowHint": { "message": "Muốn mở một trang, hãy bấm biểu tượng tiện ích trên thanh công cụ." }
+}

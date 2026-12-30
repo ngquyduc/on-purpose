@@ -7,40 +7,50 @@ field there.
 
 ### Name
 
-Taken from the manifest: `On Purpose: Block Shorts & Reels, Keep Your DMs`
+Taken from `extName` in `_locales/*/messages.json`:
+
+- English: `On Purpose: Block Shorts & Reels, Keep Your DMs`
+- Vietnamese: `On Purpose: Chặn Reels, Shorts, TikTok, vẫn xem được video bạn gửi`
 
 People search the store for "block shorts", "reels blocker" and the like,
-and on Google for "block reels but keep messages", where no other extension
-shows up. The name, summary and first lines carry those words. Keep the
-store's limits in mind: name 75 characters, summary 132.
+and on Google for "block reels but keep messages" (InstaBlocker and other
+extensions show up there too). The English name already has those words and
+is still outside the top 10 for most of them, so ratings and installs matter
+more now than extra keywords. Vietnamese searches are the easier opening.
+
+Store limits: name 75 characters, summary 132. The listing policy counts
+"unnatural repetition of the same keyword more than 5 times" as spam, so keep
+each of Reels, Shorts, TikTok and "chặn" to 5 or fewer per description.
 
 ### Summary
 
-Taken from the manifest description:
+Taken from `extDescription` in the same files:
 
 > Block YouTube Shorts, Instagram and Facebook Reels and the TikTok feed. A video a friend sends you in messages still opens.
 
-### Description
+> Chặn YouTube Shorts, Reels trên Instagram, Facebook và bảng tin TikTok. Video bạn bè gửi trong tin nhắn vẫn mở được.
+
+### Description (English)
 
 ```
-Block YouTube Shorts, Instagram Reels, Facebook Reels and the TikTok For You feed without losing your messages. A reel or Short a friend sends you still opens.
+Block YouTube Shorts, Instagram Reels, Facebook Reels and the TikTok For You feed without losing your messages. A video a friend sends you still opens.
 
-Most Shorts and Reels blockers are all or nothing: the endless feed stays, or the video a friend sent you breaks too. On Purpose blocks the feed and keeps the conversation.
+Most blockers are all or nothing: the endless scroll stays, or what your friend sent breaks too. On Purpose takes away the scroll and keeps the conversation.
 
 HOW IT WORKS
-Short-video feeds are hidden and blocked. A single short video opens only when you got to it on purpose: from a site's messages (DMs), or from a link someone sent you. Moving on to the next video is blocked, so one video stays one video.
+Short-form recommendations are hidden and closed off. A single clip opens only when you got to it on purpose: from a site's messages (DMs), or from a link someone sent you. Moving on to the next one is stopped, so one stays one.
 
-WHAT IT BLOCKS ON EACH SITE
-• YouTube Shorts: hides Shorts shelves, tiles and the Shorts tab, and blocks the Shorts feed. A Short opened from a link plays in the normal player, where there is nothing to swipe to.
-• Instagram Reels: blocks the Reels feed and tab, and collapses video posts in your home feed to a single line. Photos and DMs are untouched, and a reel sent in a conversation opens normally.
-• Facebook Reels: hides the Reels shelf and reels in your news feed, and blocks the Reels feed. A reel opened from your messages or a link plays.
-• TikTok: blocks the home feed, For You, Explore, Following and Friends. Messages, search, profiles, LIVE and your account pages keep working.
+SITE BY SITE
+• YouTube: hides the Shorts shelves, tiles and tab, and removes the swipe feed. A Short opened from a link plays in the normal player, where there is nothing to swipe to.
+• Instagram: closes the Reels page and tab, and collapses video posts on your home page to a single line. Photos and DMs are untouched.
+• Facebook: hides the Reels shelf and those posts in your news feed, and closes their page. One opened from your messages or a link still plays.
+• TikTok: closes the home page, For You, Explore, Following and Friends. Messages, search, profiles, LIVE and your account pages keep working.
 
-WHEN SOMETHING IS BLOCKED
-You stay on the page you were on and a short message tells you why. Only a blocked page you opened directly shows a full "blocked" screen.
+WHEN YOU HIT A BLOCKED PAGE
+You stay where you were and a short note tells you why. A full-page notice appears only if you opened that address directly.
 
 TAKING A BREAK
-One switch per site, and a "Pause for 15 minutes" button that lifts the block everywhere and puts it back by itself, so a break does not turn into two weeks.
+One switch per site, and a "Pause for 15 minutes" button that lifts everything and puts it back by itself, so a break does not turn into two weeks.
 
 PRIVACY
 No data is collected or sent anywhere. There is no account, no server and no analytics. Your settings stay in your browser.
@@ -51,13 +61,47 @@ NOTES
 • On Purpose is not affiliated with TikTok, YouTube, Instagram or Facebook.
 ```
 
+### Description (Vietnamese)
+
+Pick Vietnamese in the language list at the top of the Store listing tab
+first. The list appears once a package with `_locales/vi` has been uploaded.
+
+```
+Chặn YouTube Shorts, Reels trên Instagram, Facebook và bảng tin For You của TikTok mà không mất tin nhắn. Video bạn bè gửi cho bạn vẫn mở được.
+
+Nhiều tiện ích bắt bạn chọn một trong hai: để nguyên dòng lướt bất tận, hoặc mất luôn cả clip bạn mình gửi. On Purpose bỏ dòng lướt và giữ cuộc trò chuyện.
+
+CÁCH HOẠT ĐỘNG
+Các bảng tin video ngắn bị ẩn và khoá lại. Một clip chỉ mở khi bạn chủ động tìm đến: từ mục tin nhắn của trang, hoặc từ đường link người khác gửi. Lướt sang clip kế tiếp thì không được, nên xem một là một.
+
+TRÊN TỪNG TRANG
+• YouTube: ẩn các hàng, ô và thẻ Shorts, khoá luôn dòng lướt. Một Short mở từ link sẽ phát trong trình phát thường, không có gì để vuốt tiếp.
+• Instagram: khoá mục và thẻ Reels, thu gọn bài đăng video trên trang chủ thành một dòng. Ảnh và tin nhắn giữ nguyên.
+• Facebook: ẩn hàng Reels và những bài đó trong bảng tin, khoá luôn mục xem riêng. Clip mở từ tin nhắn hoặc link vẫn xem được.
+• TikTok: khoá trang chủ, For You, Explore, Following và Friends. Tin nhắn, tìm kiếm, trang cá nhân, LIVE và trang tài khoản vẫn dùng được.
+
+KHI GẶP TRANG BỊ CHẶN
+Bạn ở nguyên chỗ đang xem, kèm một thông báo ngắn cho biết lý do. Màn hình đầy đủ chỉ hiện khi bạn mở thẳng trang đó.
+
+TẠM NGHỈ
+Mỗi trang một công tắc, thêm nút "Tạm dừng 15 phút" mở lại mọi thứ rồi tự khoá lại, để giờ nghỉ không kéo thành hai tuần.
+
+QUYỀN RIÊNG TƯ
+Không thu thập hay gửi dữ liệu đi đâu. Không tài khoản, không máy chủ, không phân tích. Cài đặt nằm trong trình duyệt của bạn.
+
+LƯU Ý
+• Chỉ hoạt động trên web ở máy tính, không phải app điện thoại.
+• Một số phần ẩn giao diện cần trang web đặt tiếng Anh.
+• On Purpose không liên kết với TikTok, YouTube, Instagram hay Facebook.
+```
+
 ### Category
 
 Productivity → Workflow & Planning (or "Well-being" if offered)
 
 ### Language
 
-English
+English (default) and Vietnamese. Screenshots and the promo tile are shared.
 
 ### Store icon
 
@@ -87,7 +131,7 @@ On Purpose blocks short-form video feeds on TikTok, YouTube, Instagram and Faceb
 
 **storage**
 ```
-Saves the user's own settings on their device: which of the four sites are switched on, and when a pause ends.
+Saves the user's own settings on their device: which of the four sites are switched on, when a pause ends, when the extension was installed and whether the rating link was dismissed.
 ```
 
 **alarms**

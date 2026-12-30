@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 version=$(python3 -c 'import json;print(json.load(open("manifest.json"))["version"])')
 zip="dist/on-purpose-$version.zip"
 files=(manifest.json background.js content.js sites.js rulesets.js
-  popup.html popup.css popup.js blocked.html blocked.css blocked.js icons rules)
+  popup.html popup.css popup.js blocked.html blocked.css blocked.js icons rules _locales)
 
 build() {
   mkdir -p dist

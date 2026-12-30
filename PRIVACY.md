@@ -10,6 +10,9 @@ Everything stays in your browser.
 
 - **Your settings**: which of the four sites are switched on, and when a pause
   ends. Saved with Chrome's extension storage on your device.
+- **For the rating line**: the date the extension was installed, and whether
+  you have clicked or dismissed the line. It only decides whether the popup
+  shows it. Saved on your device with the settings.
 - **Videos you opened in a tab**: the ids of short videos the extension allowed
   in the current tab, so that going back to one works. Kept in that tab's
   session storage and discarded when the tab closes.

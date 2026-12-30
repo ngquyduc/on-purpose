@@ -45,7 +45,8 @@ tabs that were already open keep the old code until they are reloaded.
 | `sites.js` | Everything site-specific: what to hide, which pages are feeds, which addresses are a single video |
 | `rules/*.json` | Blocks or redirects feed pages on a full page load, before the page starts |
 | `content.js` | Hides feed elements, and judges each in-page move, since these sites rarely do full page loads |
-| `popup.*` | The switches and the pause |
+| `popup.*` | The switches, the pause, and a rating link a week after install |
+| `_locales/*` | Every user-facing string, in English and Vietnamese |
 | `background.js` | Turns the rules back on when a pause runs out |
 | `blocked.*` | The page shown when there is nowhere better to send you |
 

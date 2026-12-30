@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "On Purpose: Block Shorts & Reels, Keep Your DMs",
+  "name": "__MSG_extName__",
   "short_name": "On Purpose",
-  "version": "1.1.1",
-  "description": "Block YouTube Shorts, Instagram and Facebook Reels and the TikTok feed. A video a friend sends you in messages still opens.",
+  "version": "1.2.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "permissions": [
     "storage",
     "alarms",
@@ -22,7 +23,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "On Purpose",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"

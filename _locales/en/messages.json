@@ -1,0 +1,53 @@
+{
+  "htmlLang": { "message": "en" },
+  "extName": { "message": "On Purpose: Block Shorts & Reels, Keep Your DMs" },
+  "extDescription": {
+    "message": "Block YouTube Shorts, Instagram and Facebook Reels and the TikTok feed. A video a friend sends you in messages still opens."
+  },
+  "actionTitle": { "message": "On Purpose" },
+
+  "rule": { "message": "A short video only opens from your messages or a link someone sent you." },
+  "reloadHint": { "message": "Reload a tab if short videos are still showing." },
+  "statusPaused": {
+    "message": "Paused until $TIME$",
+    "placeholders": { "time": { "content": "$1" } }
+  },
+  "statusNothing": { "message": "Not blocking anything" },
+  "statusBlocking": {
+    "message": "Blocking on $ON$ of $TOTAL$ sites",
+    "placeholders": { "on": { "content": "$1" }, "total": { "content": "$2" } }
+  },
+  "pause": {
+    "message": "Pause for $MINUTES$ minutes",
+    "placeholders": { "minutes": { "content": "$1" } }
+  },
+  "resume": { "message": "Resume now" },
+  "rate": { "message": "Rate On Purpose on the Chrome Web Store" },
+  "dismiss": { "message": "Dismiss" },
+
+  "detailTiktok": { "message": "For You and other feeds" },
+  "detailYoutube": { "message": "Shorts" },
+  "detailInstagram": { "message": "Reels and feed videos" },
+  "detailFacebook": { "message": "Reels" },
+
+  "videoPostHidden": { "message": "Video post hidden" },
+  "videoPostsHidden": {
+    "message": "$COUNT$ video posts hidden",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+
+  "toastNext": { "message": "Moving on to the next video is blocked." },
+  "toastFeed": { "message": "Short videos only open from your messages or a link." },
+  "toastPage": { "message": "That page is a short-video feed, so it's blocked." },
+
+  "blockedTabTitle": { "message": "Blocked – On Purpose" },
+  "blockedTitle": { "message": "This page is blocked" },
+  "blockedWhy": { "message": "It's a short-video feed, and you asked On Purpose to keep those out." },
+  "blockedNextTitle": { "message": "That was the next video" },
+  "blockedNextWhy": {
+    "message": "A short video only opens from your messages or a link someone sent you. Moving on to the one after it is blocked."
+  },
+  "blockedFeedTitle": { "message": "This video came from a feed" },
+  "goBack": { "message": "Go back" },
+  "allowHint": { "message": "To allow a site, click the extension's icon in the toolbar." }
+}

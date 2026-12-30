@@ -134,6 +134,42 @@ h1 {
   outline-offset: 2px;
 }
 
+.review {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.review a {
+  flex: 1;
+  color: var(--muted);
+}
+.review a:hover {
+  color: var(--fg);
+}
+.review button {
+  flex: none;
+  padding: 0 4px;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  cursor: pointer;
+}
+.review button:hover {
+  color: var(--fg);
+}
+.review a:focus-visible,
+.review button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* The checkbox, drawn as a switch */
 input[role='switch'] {
   appearance: none;

@@ -17,7 +17,13 @@
   const MARK = 'data-svb-covered'; // this container is collapsed
   const MERGED = 'data-svb-merged'; // …and folded into the line above it
   const LABEL = 'data-svb-label'; // the text its line shows
-  const covers = site.cover || [];
+  // Read once: a script left behind by an update can no longer reach chrome.i18n.
+  const t = (key, ...values) => chrome.i18n.getMessage(key, values);
+  const covers = (site.cover || []).map((c) => ({
+    ...c,
+    label: t(c.label),
+    labelMany: c.labelMany && t(c.labelMany, '{count}'),
+  }));
   const style = document.createElement('style');
   style.id = 'svb-style';
   style.textContent = [
@@ -98,11 +104,7 @@ ${container}[${MERGED}]{display:none!important}`
   const historyIndex = () =>
     window.navigation && window.navigation.currentEntry ? window.navigation.currentEntry.index : null;
 
-  const MESSAGES = {
-    next: 'Moving on to the next video is blocked.',
-    feed: 'Short videos only open from your messages or a link.',
-    page: "That page is a short-video feed, so it's blocked.",
-  };
+  const MESSAGES = { next: t('toastNext'), feed: t('toastFeed'), page: t('toastPage') };
   let toastBox = null;
   function toast(reason) {
     if (toastBox) toastBox.remove();
@@ -272,7 +274,8 @@ ${container}[${MERGED}]{display:none!important}`
         let scope = null;
         const flush = () => {
           run.forEach((box, i) => {
-            const text = i > 0 ? '' : run.length > 1 ? `${run.length} ${labelMany || label}` : label;
+            const many = labelMany ? labelMany.replace('{count}', run.length) : label;
+            const text = i > 0 ? '' : run.length > 1 ? many : label;
             if (box.getAttribute(LABEL) !== text) box.setAttribute(LABEL, text);
             if (box.hasAttribute(MERGED) !== i > 0) box.toggleAttribute(MERGED, i > 0);
           });

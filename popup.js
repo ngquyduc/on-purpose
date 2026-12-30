@@ -3,8 +3,19 @@
 
 (async () => {
   const $ = (id) => document.getElementById(id);
+  const t = (key, ...values) => chrome.i18n.getMessage(key, values.map(String));
+  document.documentElement.lang = t('htmlLang');
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  $('dismiss').setAttribute('aria-label', t('dismiss'));
+  $('dismiss').title = t('dismiss');
+
   const ids = Object.keys(SVB_SITES);
-  const stored = await chrome.storage.local.get({ enabled: {}, pausedUntil: 0 });
+  const stored = await chrome.storage.local.get({
+    enabled: {},
+    pausedUntil: 0,
+    installedAt: 0,
+    reviewDone: false,
+  });
   const enabled = stored.enabled;
   let pausedUntil = stored.pausedUntil;
   const isOn = (id) => enabled[id] !== false;
@@ -14,12 +25,11 @@
     const on = ids.filter(isOn).length;
     if (paused()) {
       const until = new Date(pausedUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      $('status').textContent = `Paused until ${until}`;
-      $('pause').textContent = 'Resume now';
+      $('status').textContent = t('statusPaused', until);
+      $('pause').textContent = t('resume');
     } else {
-      $('status').textContent =
-        on === 0 ? 'Not blocking anything' : `Blocking on ${on} of ${ids.length} sites`;
-      $('pause').textContent = `Pause for ${SVB_PAUSE_MINUTES} minutes`;
+      $('status').textContent = on === 0 ? t('statusNothing') : t('statusBlocking', on, ids.length);
+      $('pause').textContent = t('pause', SVB_PAUSE_MINUTES);
     }
     $('pause').hidden = on === 0 && !paused();
   }
@@ -60,7 +70,7 @@
     icon.append(shape);
 
     const text = el('span', 'site-text');
-    text.append(el('span', 'row-name', site.name), el('span', 'row-detail', site.detail));
+    text.append(el('span', 'row-name', site.name), el('span', 'row-detail', t(site.detail)));
 
     const box = el('input');
     box.type = 'checkbox';
@@ -76,6 +86,21 @@
   }
 
   $('pause').addEventListener('click', togglePause);
+
+  // The same line for everyone, a week in; rating or dismissing ends it.
+  const week = 7 * 24 * 60 * 60 * 1000;
+  $('review').hidden = stored.reviewDone || !stored.installedAt || Date.now() - stored.installedAt < week;
+  const endReview = () => {
+    $('review').hidden = true;
+    return chrome.storage.local.set({ reviewDone: true });
+  };
+  $('rate').addEventListener('click', async (event) => {
+    event.preventDefault();
+    await endReview(); // before the new tab takes focus and closes the popup
+    chrome.tabs.create({ url: $('rate').href });
+  });
+  $('dismiss').addEventListener('click', endReview);
+
   render();
   svbSyncRulesets();
   // The pause can run out while the popup is open.

@@ -1,17 +1,20 @@
 // The content script adds ?reason=… when it refuses a single video, so the
 // page can say why. Without one, the page was a short-video feed.
 
+const t = (key) => chrome.i18n.getMessage(key);
 const title = document.getElementById('title');
 const why = document.getElementById('why');
 const reason = new URLSearchParams(location.search).get('reason');
-const rule = 'A short video only opens from your messages or a link someone sent you.';
+
+document.documentElement.lang = t('htmlLang');
+for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
 
 if (reason === 'next') {
-  title.textContent = 'That was the next video';
-  why.textContent = `${rule} Moving on to the one after it is blocked.`;
+  title.textContent = t('blockedNextTitle');
+  why.textContent = t('blockedNextWhy');
 } else if (reason === 'feed') {
-  title.textContent = 'This video came from a feed';
-  why.textContent = rule;
+  title.textContent = t('blockedFeedTitle');
+  why.textContent = t('rule');
 }
 
 document.getElementById('back').addEventListener('click', () => {

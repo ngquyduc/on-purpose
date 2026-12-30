@@ -9,3 +9,8 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 // A pause may also run out while the browser is closed.
 chrome.runtime.onStartup.addListener(svbSyncRulesets);
 chrome.runtime.onInstalled.addListener(svbSyncRulesets);
+// When the popup may first ask for a rating. People who updated start counting now.
+chrome.runtime.onInstalled.addListener(async () => {
+  const { installedAt } = await chrome.storage.local.get('installedAt');
+  if (!installedAt) await chrome.storage.local.set({ installedAt: Date.now() });
+});

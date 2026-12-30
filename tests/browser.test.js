@@ -68,15 +68,35 @@ function check(name, got, want) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `\n        got    ${got}\n        wanted ${want}`}`);
 }
 
-(async () => {
+// A fresh browser with the extension loaded and its interface in `lang`.
+// Chrome takes that from the system: LANGUAGE on Linux, and on macOS an
+// argument pair that only a wrapper script can get past Playwright.
+async function launch(lang) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'shortstop-test-'));
+  const mac = process.platform === 'darwin';
+  let executablePath = EXE;
+  if (mac) {
+    executablePath = path.join(profile, 'chrome.sh');
+    fs.writeFileSync(executablePath, `#!/bin/sh\nexec "${EXE}" "$@" -AppleLanguages "(${lang})"\n`, { mode: 0o755 });
+  }
   const ctx = await chromium.launchPersistentContext(profile, {
-    executablePath: EXE,
+    executablePath,
     headless: true,
     viewport: { width: 1000, height: 800 },
+    env: { ...process.env, LANGUAGE: lang },
+    // Headless Chrome allows one address, and the language pair counts as one.
+    ignoreDefaultArgs: mac ? ['about:blank'] : [],
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
   });
-  const page = ctx.pages()[0];
+  const close = async () => {
+    await ctx.close();
+    fs.rmSync(profile, { recursive: true, force: true });
+  };
+  return { ctx, close, page: await ctx.newPage() };
+}
+
+// The stand-in sites.
+async function routes(page) {
   const serve = (pattern, body) => page.route(pattern, (r) => r.fulfill({ contentType: 'text/html', body }));
   await serve(`${I}/`, FEED);
   await serve(/instagram\.com\/direct\/t\/1\/$/, DIRECT);
@@ -94,7 +114,10 @@ function check(name, got, want) {
   await serve(/youtube\.com\/(watch|shorts\/)/, html('player'));
   await serve(`${Y}/`, html('home'));
   await serve(/instagram\.com\/reels?\//, html('reels'));
+}
 
+// What the tests read from and do to one tab.
+function tab(page) {
   const where = () => page.url().replace(/^chrome-extension:\/\/[a-z]+/, 'ext:');
   const message = () =>
     page.evaluate(() => {
@@ -116,6 +139,13 @@ function check(name, got, want) {
     await page.click(`#${id}`);
     await sleep(wait);
   };
+  return { where, message, lines, open, click };
+}
+
+(async () => {
+  const { ctx, close, page } = await launch('en');
+  await routes(page);
+  const { where, message, lines, open, click } = tab(page);
 
   console.log('\nInstagram');
   await open(`${I}/`);
@@ -206,7 +236,7 @@ function check(name, got, want) {
   await popup.setViewportSize({ width: 300, height: 420 });
   await popup.goto(`chrome-extension://${extensionId}/popup.html`);
   await sleep(400);
-  check('four sites, each with one switch and nothing else', `${await popup.locator('.sites li').count()} rows, ${await popup.locator('.sites input').count()} switches, ${await popup.locator('button').count()} button`, '4 rows, 4 switches, 1 button');
+  check('four sites, each with one switch and nothing else', `${await popup.locator('.sites li').count()} rows, ${await popup.locator('.sites input').count()} switches, ${await popup.locator('button:visible').count()} button`, '4 rows, 4 switches, 1 button');
   check('status line', await popup.textContent('#status'), 'Blocking on 4 of 4 sites');
   await popup.locator('.sites li', { hasText: 'Instagram' }).locator('input').click();
   await sleep(500);
@@ -256,9 +286,73 @@ function check(name, got, want) {
   await sleep(2800);
   check('when it runs out, the open page is blocked again by itself', await lines(), 'P1 [3 video posts hidden] P2 [Video post hidden] P3');
 
+  console.log('\nRating line');
+  const review = popup.locator('#review');
+  // Reopens the popup with the extension installed `days` ago.
+  const after = async (days, extra = {}) => {
+    await popup.evaluate(
+      (values) => chrome.storage.local.set(values),
+      { installedAt: Date.now() - days * 24 * 60 * 60 * 1000, ...extra }
+    );
+    await popup.reload();
+    await sleep(400);
+    return review.isVisible();
+  };
+  check('the install date is recorded', await popup.evaluate(async () => typeof (await chrome.storage.local.get('installedAt')).installedAt), 'number');
+  check('hidden on a fresh install', await review.isVisible(), false);
+  check('…and still after six days', await after(6), false);
+  check('shown after a week', await after(8), true);
+  check('it leads to the reviews page', await popup.getAttribute('#rate', 'href'), 'https://chromewebstore.google.com/detail/jknomkhipkajkbemnjaopdjhedkhonkl/reviews');
+  await popup.click('#dismiss');
+  await sleep(300);
+  check('dismissing hides it', await review.isVisible(), false);
+  check('…for good', await after(30), false);
+  await after(8, { reviewDone: false });
+  await popup.evaluate(() => (chrome.tabs.create = ({ url }) => (window.opened = url)));
+  await popup.click('#rate');
+  await sleep(300);
+  check('clicking it opens the reviews page', await popup.evaluate(() => window.opened), 'https://chromewebstore.google.com/detail/jknomkhipkajkbemnjaopdjhedkhonkl/reviews');
+  check('…and hides it for good', await after(30), false);
+  check('English page language', await popup.getAttribute('html', 'lang'), 'en');
+  await close();
+
+  console.log('\nVietnamese');
+  const vi = await launch('vi');
+  await routes(vi.page);
+  const v = tab(vi.page);
+  await v.open(`${I}/`);
+  check('feed lines', await v.lines(), 'P1 [Đã ẩn 3 bài video] P2 [Đã ẩn một bài video] P3');
+  await v.open(`${T}/messages`);
+  await v.click('feed');
+  check('message after a refusal', await v.message(), 'Trang đó là bảng tin video ngắn nên đã bị chặn.');
+  await v.open(`${I}/reels/`);
+  check('blocked page', `${await vi.page.textContent('#title')} / ${await vi.page.textContent('#back')}`, 'Trang này đã bị chặn / Quay lại');
+  check('…its tab title and language', `${await vi.page.title()} / ${await vi.page.getAttribute('html', 'lang')}`, 'Đã chặn – On Purpose / vi');
+  const blocked = vi.page.url().split('?')[0];
+  await v.open(`${blocked}?reason=next`);
+  check('…after a next video', await vi.page.textContent('#title'), 'Đó là video tiếp theo');
+  await vi.page.goto(blocked.replace('blocked.html', 'popup.html'));
+  await sleep(400);
+  check('popup status', await vi.page.textContent('#status'), 'Đang chặn 4/4 trang');
+  check('…button', await vi.page.textContent('#pause'), 'Tạm dừng 15 phút');
+  check('…site detail', await vi.page.locator('.row-detail').nth(2).textContent(), 'Reels và video trên bảng tin');
+  check('extension name', await vi.page.evaluate(() => chrome.runtime.getManifest().name), 'On Purpose: Chặn Reels, Shorts, TikTok, vẫn xem được video bạn gửi');
+  await vi.page.evaluate(() => chrome.storage.local.set({ installedAt: 1 }));
+  await vi.page.reload();
+  await sleep(400);
+  check('rating line', (await vi.page.locator('#rate:visible').allTextContents()).join(), 'Đánh giá On Purpose trên Chrome Web Store');
+  await vi.page.click('#pause');
+  await sleep(500);
+  check('paused', /^Tạm dừng đến \d{1,2}:\d{2}/.test(await vi.page.textContent('#status')), true);
+  await vi.close();
+
+  console.log('\nLocale files');
+  const read = (lang) => JSON.parse(fs.readFileSync(path.join(EXT, '_locales', lang, 'messages.json'), 'utf8'));
+  const [en, viText] = [read('en'), read('vi')];
+  check('both languages have the same strings', Object.keys(viText).join(), Object.keys(en).join());
+  check('names and summaries fit the store limits', [en, viText].every((m) => m.extName.message.length <= 75 && m.extDescription.message.length <= 132), true);
+
   console.log(`\n${passed} passed, ${failed} failed`);
-  await ctx.close();
-  fs.rmSync(profile, { recursive: true, force: true });
   process.exit(failed ? 1 : 0);
 })().catch((e) => {
   console.log('TEST SCRIPT ERROR', e.message.split('\n').slice(0, 3).join(' | '));
